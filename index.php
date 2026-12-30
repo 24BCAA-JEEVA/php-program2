@@ -1,39 +1,24 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+
+<!DOCTYPE html>
+<html>
 <head>
     <title>Future Value Calculator</title>
-    <link rel="stylesheet" type="text/css" href="main.css"/>
+    <link rel="stylesheet" href="main.css">
 </head>
-
 <body>
-    <div id="content">
     <h1>Future Value Calculator</h1>
-    <?php if (!empty($error_message)) { ?>
-        <p class="error"><?php echo $error_message; ?></p>
-    <?php } // end if ?>
+
     <form action="display_results.php" method="post">
+        <label>Investment Amount:</label>
+        <input type="text" name="investment" required>
 
-        <div id="data">
-            <label>Investment Amount:</label>
-            <input type="text" name="investment"
-                   value=" "/><br />
+        <label>Yearly Interest Rate (%):</label>
+        <input type="text" name="interest_rate" required>
 
-            <label>Yearly Interest Rate:</label>
-            <input type="text" name="interest_rate"
-                   value=""/><br />
+        <label>Number of Years:</label>
+        <input type="text" name="years" required>
 
-            <label>Number of Years:</label>
-            <input type="text" name="years"
-                   value=""/><br />
-        </div>
-
-        <div id="buttons">
-            <label>&nbsp;</label>
-            <input type="submit" value="Calculate"/><br />
-        </div>
-
+        <input type="submit" value="Calculate">
     </form>
-    </div>
 </body>
 </html>
