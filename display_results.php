@@ -1,69 +1,64 @@
+
 <?php
-    // get the data from the form
-    $investment = $_POST['investment'];
-    $interest_rate = $_POST['interest_rate'];
-    $years = $_POST['years'];
-    $today=date('d-m-Y');
+$investment = filter_input(INPUT_POST, 'investment', FILTER_VALIDATE_FLOAT);
+$interest_rate = filter_input(INPUT_POST, 'interest_rate', FILTER_VALIDATE_FLOAT);
+$years = filter_input(INPUT_POST, 'years', FILTER_VALIDATE_INT);
 
-    // validate investment entry
-    if ( empty($investment) ) {
-        $error_message = 'Investment is a required field.'; }
-    else if ( !is_numeric($investment) )  {
-        $error_message = 'Investment must be a valid number.'; }
-    else if ( $investment <= 0 ) {
-        $error_message = 'Investment must be greater than zero.'; }
+if ($investment === false || $investment === null) {
+    echo "Investment must be a valid number.";
+    exit;
+}
 
-    // validate interest rate entry
-    else if ( empty($interest_rate) ) {
-        $error_message = 'Interest rate is a required field.'; }
-    else if ( !is_numeric($interest_rate) )  {
-        $error_message = 'Interest rate must be a valid number.'; }
-    else if ( $interest_rate <= 0 OR $interest_rate >15 ) {
-        $error_message = 'Interest rate must be greater than zero and less than or eqal to 15.'; }
+if ($investment <= 0) {
+    echo "Investment must be greater than zero.";
+    exit;
+}
 
-    // set error message to empty string if no invalid entries
-    else {
-        $error_message = ''; }
+if ($interest_rate === false || $interest_rate === null ||
+    $interest_rate <= 0 || $interest_rate > 15) {
+    echo "Rate must be greater than zero and less than or equal to 15.";
+    exit;
+}
 
-    // if an error message exists, go to the index page
-    if ($error_message != '') {
-        include('index.php');
-        exit();
-    }
+if ($years === false || $years === null ||
+    $years <= 0 || $years > 50) {
+    echo "Years must be greater than zero and less than or equal to 50.";
+    exit;
+}
 
-    // calculate the future value
-    $future_value = $investment;
-    for ($i = 1; $i <= $years; $i++) {
-        $future_value = ($future_value + ($future_value * $interest_rate *.01));
-    }
-    // apply currency and percent formatting
-    $investment_f = '$'.number_format($investment, 2);
-    $yearly_rate_f = $interest_rate.'%';
-    $future_value_f = '$'.number_format($future_value, 2);
+$future_value = $investment * pow(1 + $interest_rate / 100, $years);
 ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+
+<!DOCTYPE html>
+<html>
 <head>
-    <title>Future Value Calculator</title>
-    <link rel="stylesheet" type="text/css" href="main.css"/>
+    <title>Future Value Results</title>
+    <link rel="stylesheet" href="main.css">
 </head>
 <body>
-    <div id="content">
-        <h1>Future Value Calculator</h1>
+    <h1>Future Value Results</h1>
 
-        <label>Investment Amount:</label>
-        <span><?php echo $investment_f; ?></span><br />
+    <p>Investment Amount:
+        $<?php echo number_format($investment, 2); ?>
+    </p>
 
-        <label>Yearly Interest Rate:</label>
-        <span><?php echo $yearly_rate_f; ?></span><br />
+    <p>Yearly Interest Rate:
+        <?php echo $interest_rate; ?>%
+    </p>
 
-        <label>Number of Years:</label>
-        <span><?php echo $years; ?></span><br />
+    <p>Number of Years:
+        <?php echo $years; ?>
+    </p>
 
-        <label>Future Value:</label>
-        <span><?php echo $future_value_f; ?></span><br />
-         <span><?php echo "This calculation is done on:". $today; ?></span><br />
-    </div>
+    <p>Future Value:
+        $<?php echo number_format($future_value, 2); ?>
+    </p>
+
+    <p>
+        This calculation was done on
+        <?php echo date("d/m/Y"); ?>.
+    </p>
+
+    <a href="index.php">Go Back</a>
 </body>
 </html>
